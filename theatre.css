@@ -1,0 +1,26 @@
+.stage{container-type:size;perspective:none;isolation:isolate}
+.lens{position:absolute;inset:0;perspective:212cqw;perspective-origin:50% 50%}
+.model{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(-16deg + var(--my)*4deg + var(--ry,0deg))) rotateY(calc(var(--mx)*10deg + var(--rx,0deg)))}
+.sheet,.board,.fold,.aura{position:absolute;transform-style:preserve-3d}
+.sheet{transform:translateZ(var(--z)) rotateX(10deg);transform-origin:50% 100%;pointer-events:none}
+.fold{inset:0;transform-origin:50% 100%;background-size:100% 100%;background-repeat:no-repeat;filter:var(--fx,drop-shadow(.15cqw .27cqw .22cqw #00071459) drop-shadow(-.12cqw -.1cqw .07cqw #fbdba861))}
+.enter .fold{animation:unfurl 1.18s cubic-bezier(.2,.73,.27,1) var(--lag) both}
+.leave .fold{animation:foldDown .65s ease-in both}
+.board{width:94%;height:104%;left:3%;top:15.5%;transform:rotateX(90deg);transform-origin:center}
+.board svg{width:100%;height:100%;overflow:visible;position:absolute}
+.board:before{content:'';position:absolute;inset:-4%;border-radius:50%;transform:translateZ(-4cqw);background:radial-gradient(ellipse,#000a17 34%,#00091696 60%,transparent 72%);filter:blur(1cqw)}
+.enter .lens{animation:swing 1.42s cubic-bezier(.17,.7,.16,1) both}
+.aura{pointer-events:none;transform:translateZ(2px);width:45%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,#ffffdf 0%,#ffdb84 4%,#ffa23061 16%,transparent 69%);mix-blend-mode:screen;animation:pulse 2.6s ease-in-out infinite alternate}
+.mist .fold{background:radial-gradient(ellipse, #a9cde744 0, transparent 69%);filter:blur(1cqw)}
+.distant .fold{filter:brightness(.74) saturate(.73) blur(.13cqw)}
+.middle .fold{filter:brightness(.91) drop-shadow(.15cqw .38cqw .34cqw #000b23a1)}
+.near .fold{filter:drop-shadow(.2cqw .32cqw .32cqw #00061685) drop-shadow(-.15cqw -.13cqw .08cqw #ffdfad88)}
+.skyStar .fold{filter:drop-shadow(0 0 1.2cqw #ffbc51);color:#ffe3a8}
+.skyStar svg{height:100%;width:100%;animation:pulse 3s infinite alternate}
+.skyStar .aura{width:127%;z-index:-1}
+.luminous{position:absolute;inset:3%;background:radial-gradient(ellipse at 51% 50%,#9ad5ff30,transparent 68%);pointer-events:none}
+@keyframes pulse{from{opacity:.65;scale:.93}to{opacity:1;scale:1.09}}
+@keyframes swing{0%{translate:calc(34vw * var(--dir)) -9%;opacity:0;scale:.53;rotate:y calc(-60deg * var(--dir))}38%{opacity:1}100%{translate:0 0;opacity:1;scale:1;rotate:y 0deg}}
+@keyframes unfurl{0%{opacity:0;transform:rotateX(76deg) translateY(4%)}26%{opacity:1}80%{transform:rotateX(-3deg)}100%{opacity:1;transform:rotateX(0)}}
+@keyframes foldDown{to{transform:rotateX(70deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fold,.lens,.aura,.skyStar svg{animation:none!important}}
